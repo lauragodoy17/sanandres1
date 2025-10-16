@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>San Andrés Portfolio Itinerary</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                        url('RUTA_IMAGEN_HERO') center/cover;
+            background-color: #1a4d6d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.8);
+            animation: fadeInDown 1.5s ease;
+        }
+
+        .hero p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+            font-size: 2em;
+            opacity: 0.7;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .day-section {
+            margin-bottom: 100px;
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 50px;
+            gap: 20px;
+        }
+
+        .day-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5);
+        }
+
+        .day-title {
+            font-size: 2.5em;
+            font-weight: 600;
+        }
+
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .activity-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .activity-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+            border-color: rgba(102, 126, 234, 0.5);
+        }
+
+        .activity-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .activity-card:hover .activity-image {
+            transform: scale(1.1);
+        }
+
+        .activity-content {
+            padding: 25px;
+        }
+
+        .activity-time {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .activity-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            font-size: 1em;
+        }
+
+        .highlight-card {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .highlight-card {
+                grid-column: span 1;
+            }
+
+            .day-header {
+                flex-direction: column;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            margin-top: 100px;
+        }
+
+        .footer h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Comentario para identificar dónde colocar imágenes */
+        .image-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.9em;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 
+    ========================================
+    INSTRUCCIONES PARA AGREGAR IMÁGENES:
+    ========================================
+    Reemplaza "RUTA_IMAGEN_XXX" con la URL de tu imagen
+    Ejemplo: RUTA_IMAGEN_HOTEL -> https://miservidor.com/hotel.jpg
+    O si tienes las imágenes localmente: ./images/hotel.jpg
+    ========================================
+    -->
+
+    <div class="hero">
+        <h1>🌴 San Andrés Island</h1>
+        <p>Your Ultimate Paradise Experience</p>
+        <div class="scroll-indicator">↓</div>
+    </div>
+
+    <div class="container">
+        <!-- DÍA 1 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-badge">DAY 1</div>
+                <div class="day-title">Discover the Island</div>
+            </div>
+
+            <div class="activities-grid">
+                <!-- Actividad 1 -->
+                <div class="activity-card">
+                    <img src="imagen1.jpg" alt="Hotel Check-in" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">⏰ 8:00 AM</div>
+                        <div class="activity-description">Arrival in San Andrés and hotel check-in</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 2 -->
+                <div class="activity-card">
+                    <img src="imagen22.jpg" alt="Tropical Breakfast" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🍽️ 9:00 AM</div>
+                        <div class="activity-description">Enjoy a tropical breakfast with coconut bread and local fruit</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 3 -->
+                <div class="activity-card">
+                    <img src="imagen3.jpg" alt="Golf Cart Rental" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🛺 10:30 AM</div>
+                        <div class="activity-description">Rent a golf cart or scooter to explore the island</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 4 - DESTACADA -->
+                <div class="activity-card highlight-card">
+                    <img src="imagen4.jpg" alt="Snorkeling" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🤿 12:30 PM</div>
+                        <div class="activity-description">Visit La Piscinita and West View for snorkeling and swimming with colorful fish</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 5 -->
+                <div class="activity-card">
+                    <img src="imagen5.jpg" alt="Seaside Lunch" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🍴 2:00 PM</div>
+                        <div class="activity-description">Lunch at a seaside restaurant</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 6 -->
+                <div class="activity-card">
+                    <img src="imagen6.jpg" alt="Rocky Cay Beach" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🏖️ 4:00 PM</div>
+                        <div class="activity-description">Relax at Rocky Cay Beach or take a short walk to the small cay</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 7 -->
+                <div class="activity-card">
+                    <img src="imagen7.jpg" alt="Sunset" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🌅 6:00 PM</div>
+                        <div class="activity-description">Watch the sunset from Johnny Cay viewpoint</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 8 -->
+                <div class="activity-card">
+                    <img src="imagen8.jpg" alt="Beach Dinner" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🍤 8:00 PM</div>
+                        <div class="activity-description">Dinner by the beach – try rondón or fried fish with coconut rice</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DÍA 2 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-badge">DAY 2</div>
+                <div class="day-title">Explore the Sea</div>
+            </div>
+
+            <div class="activities-grid">
+
+                <!-- Actividad 2 -->
+                <div class="activity-card">
+                    <img src="imagen9.jpg" alt="Boat Tour" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">⛵ 8:30 AM</div>
+                        <div class="activity-description">Take a boat tour to Johnny Cay</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 3 - DESTACADA -->
+                <div class="activity-card highlight-card">
+                    <img src="imagen10.jpg" alt="Johnny Cay Island" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🏝️ 9:00 AM - 12:00 PM</div>
+                        <div class="activity-description">Relax, swim, and take photos on Johnny Cay</div>
+                    </div>
+                </div>
+
+
+                <!-- Actividad 5 - DESTACADA -->
+                <div class="activity-card highlight-card">
+                    <img src="imagen11.jpg" alt="El Acuario - Snorkeling" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🐠 2:00 PM</div>
+                        <div class="activity-description">Visit El Acuario and Haynes Cay; snorkel with fish and stingrays</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 7 -->
+                <div class="activity-card">
+                    <img src="imagen12.jpg" alt="Boardwalk" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🎵 7:30 PM</div>
+                        <div class="activity-description">Walk along the boardwalk, shop for souvenirs, or listen to live music</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 8 -->
+
+            </div>
+        </div>
+
+        <!-- DÍA 3 -->
+        <div class="day-section">
+            <div class="day-header">
+                <div class="day-badge">DAY 3</div>
+                <div class="day-title">Culture and Shopping</div>
+            </div>
+
+            <div class="activities-grid">
+
+
+                <!-- Actividad 2 -->
+                <div class="activity-card">
+                    <img src="imagen13.jpg" alt="Island House Museum" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🏛️ 9:00 AM</div>
+                        <div class="activity-description">Visit the Island House Museum (Casa Museo Isleña) to learn about local traditions</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 3 -->
+                <div class="activity-card">
+                    <img src="imagen14.jpg" alt="Morgan's Cave" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">📸 11:00 AM</div>
+                        <div class="activity-description">Stop by Morgan's Cave and the Blow Hole for photos</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 4 -->
+                <div class="activity-card">
+                    <img src="imagen15.jpg" alt="Spratt Bight Beach" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🍽️ 1:00 PM</div>
+                        <div class="activity-description">Lunch near Spratt Bight Beach</div>
+                    </div>
+                </div>
+
+
+                <!-- Actividad 7 - DESTACADA -->
+                <div class="activity-card highlight-card">
+                    <img src="imagen16.jpg" alt="Farewell Dinner" class="activity-image">
+                    <div class="activity-content">
+                        <div class="activity-time">🍹 7:00 PM</div>
+                        <div class="activity-description">Farewell dinner with seafood and tropical cocktails</div>
+                    </div>
+                </div>
+
+                <!-- Actividad 8 -->
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h2>✨ Have an Unforgettable Journey! ✨</h2>
+        <p>San Andrés is waiting for you</p>
+    </div>
+</body>
+</html>
